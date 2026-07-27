@@ -9,6 +9,8 @@ REPORT_SECTIONS = [
         ],
         "additional": [
             "harmonic_wavenumber_cm",
+            "computed_harmonic_wavenumber_cm",
+            "harmonic_metadata_relative_difference",
             "fit_wavenumber_cm",
             "k_harm_hartree_per_bohr2",
             "k2_fit_hartree_per_bohr2",
@@ -53,6 +55,8 @@ REPORT_SECTIONS = [
 
 METRIC_LABELS = {
     "harmonic_wavenumber_cm": "harmonic frequency",
+    "computed_harmonic_wavenumber_cm": "computed harmonic frequency",
+    "harmonic_metadata_relative_difference": "harmonic metadata difference",
     "fit_wavenumber_cm": "fit frequency",
     "fit_frequency_shift_fraction": "fit frequency shift",
     "fit_frequency_shift_percent": "fit frequency shift",
@@ -85,6 +89,7 @@ METRIC_LABELS = {
 
 METRIC_UNITS = {
     "harmonic_wavenumber_cm": "cm^-1",
+    "computed_harmonic_wavenumber_cm": "cm^-1",
     "fit_wavenumber_cm": "cm^-1",
     "fit_frequency_shift_percent": "%",
     "fit_k_shift_percent": "%",
