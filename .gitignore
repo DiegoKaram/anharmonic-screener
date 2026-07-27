@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venvdft/
+build/
+dist/
+*.egg-info/
+.idea/
+.python-version
+
+# Generated run outputs are local experiment data.
+runs_data/*
+!runs_data/.gitkeep
+
+# Keep documented example configs in Git. Use this pattern for private/local
+# variants that should not be published.
+configs/*.local.toml
+
+# Notebook scratch outputs.
+.ipynb_checkpoints/
+
+# project-specific
+

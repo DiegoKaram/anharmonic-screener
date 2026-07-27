@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anharmonic-screener"
+version = "0.0.0"
+description = "WIP screening tools for one-dimensional anharmonicity along harmonic normal modes."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "scipy",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pyscf[geomopt]>=2.14.0",
+  "pytest",
+]
+pyscf = [
+  "pyscf",
+]
+geomopt = [
+  "pyscf",
+  "geometric",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "slow: marks tests that run electronic-structure calculations or expensive grids",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+]

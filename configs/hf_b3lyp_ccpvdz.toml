@@ -1,0 +1,35 @@
+[run]
+name = "hf-b3lyp-ccpvdz"
+output_root = "runs_data"
+debug = true
+
+[molecule]
+name = "HF"
+unit = "Angstrom"
+
+[electronic_structure]
+backend = "pyscf"
+method = "b3lyp"
+basis = "cc-pVDZ"
+optimize_geometry = true
+verbose = 0
+
+[modes]
+selection = "all"
+
+[scan]
+grid_kind = "probability"
+points = 51
+probability_grid_nsigma = 4.0
+uniform_grid_scan_zp = 6.0
+
+[metrics]
+poly_degree = 4
+run_dvr = true
+dvr_grid_points = 401
+
+[report]
+write_run_files = true
+write_markdown = true
+write_plots = false
+run_index_csv = "runs_index.csv"
