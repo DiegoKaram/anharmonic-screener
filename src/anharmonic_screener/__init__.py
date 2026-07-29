@@ -7,6 +7,7 @@ __all__ = [
     "models",
     "molecules_config",
     "pipeline",
+    "plotting",
     "persistence",
     "report_schema",
     "reporting",

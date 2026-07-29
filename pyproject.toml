@@ -25,6 +25,9 @@ geomopt = [
   "pyscf",
   "geometric",
 ]
+plotting = [
+  "matplotlib",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -39,4 +42,5 @@ markers = [
 [dependency-groups]
 dev = [
     "jupyter>=1.1.1",
+    "matplotlib>=3.11.1",
 ]

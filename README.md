@@ -15,9 +15,26 @@ The core package starts from there. We do include dev dependencies for generatin
 
 Later on, analysis for coupled modes and resonances could be added.
 
+## First validation result
+
+The first committed molecular validation result is a CO basis-set convergence
+check:
+
+```text
+examples/validation_v0_1/co_basis_set_convergence.csv
+examples/validation_v0_1/harmonic_morse_co_hf_ccpvqz_metrics.csv
+docs/validation_v0_1.md
+```
+
+In that B3LYP/cc-pVXZ sequence, the absolute harmonic frequency shifts with
+basis size while the dimensionless one-dimensional anharmonicity diagnostics
+remain nearly unchanged. That is the intended first visible result: the metric
+layer gives stable screening signals for the CO stretch, while the documentation
+keeps the scope limited to independent normal-mode cuts.
+
 ## Installation
 
-There is no installable as of 2026-07-26.
+No release has been published yet; install the development version from source.
 
 For development, this repository currently uses `uv` and `pyproject.toml`.
 PySCF is a development dependency because the committed package code should not
@@ -161,6 +178,23 @@ from anharmonic_screener.metrics import analyze_mode_scan
 from anharmonic_screener.models import MetricOptions
 
 mode_metrics = analyze_mode_scan(scan, MetricOptions(poly_degree=4, run_dvr=True))
+```
+
+To compare the fitted potential-energy scan against the harmonic quadratic
+reference, install the optional plotting dependency and call:
+
+```bash
+uv run --extra plotting python your_script.py
+```
+
+```python
+from anharmonic_screener.plotting import plot_pes_comparison
+
+plot_pes_comparison(
+    scan,
+    output_path="pes_comparison.png",
+    poly_degree=4,
+)
 ```
 
 For several modes, use the helper in `pipeline.py`:

@@ -2,24 +2,20 @@
 
 REPORT_SECTIONS = [
     {
-        "title": "Harmonic vs fit k",
+        "title": "Harmonic reference vs fitted curvature",
         "main": [
             "fit_frequency_shift_percent",
             "fit_k_shift_percent",
         ],
         "additional": [
             "harmonic_wavenumber_cm",
-            "computed_harmonic_wavenumber_cm",
-            "harmonic_metadata_relative_difference",
             "fit_wavenumber_cm",
             "k_harm_hartree_per_bohr2",
             "k2_fit_hartree_per_bohr2",
-            "q_zp_bohr",
-            "scan_half_width_over_qzp",
         ],
     },
     {
-        "title": "Anharmonic terms",
+        "title": "Polynomial shape diagnostics",
         "main": [
             "cubic_ratio_zp",
             "quartic_ratio_zp",
@@ -39,7 +35,20 @@ REPORT_SECTIONS = [
         ],
     },
     {
-        "title": "DVR sanity check",
+        "title": "Fit and scan health checks",
+        "main": [
+            "gradient_ratio_zp",
+            "harmonic_metadata_relative_difference",
+            "scan_half_width_over_qzp",
+        ],
+        "additional": [
+            "computed_harmonic_wavenumber_cm",
+            "gradient_fit_hartree_per_bohr",
+            "q_zp_bohr",
+        ],
+    },
+    {
+        "title": "1D DVR sanity checks",
         "main": [
             "dvr_shift_cm",
             "dvr_edge_probability_e0",
@@ -54,15 +63,17 @@ REPORT_SECTIONS = [
 
 
 METRIC_LABELS = {
-    "harmonic_wavenumber_cm": "harmonic frequency",
-    "computed_harmonic_wavenumber_cm": "computed harmonic frequency",
+    "harmonic_wavenumber_cm": "harmonic reference wavenumber",
+    "computed_harmonic_wavenumber_cm": "computed harmonic reference wavenumber",
     "harmonic_metadata_relative_difference": "harmonic metadata difference",
-    "fit_wavenumber_cm": "fit frequency",
+    "fit_wavenumber_cm": "wavenumber implied by fitted curvature",
     "fit_frequency_shift_fraction": "fit frequency shift",
-    "fit_frequency_shift_percent": "fit frequency shift",
-    "fit_k_shift_fraction": "fit k shift",
-    "fit_k_shift_percent": "fit k shift",
-    "k_harm_hartree_per_bohr2": "harmonic k",
+    "fit_frequency_shift_percent": "fitted-curvature wavenumber delta",
+    "fit_k_shift_fraction": "fitted curvature delta",
+    "fit_k_shift_percent": "fitted curvature delta",
+    "k_harm_hartree_per_bohr2": "harmonic reference curvature",
+    "gradient_fit_hartree_per_bohr": "fit gradient at q=0",
+    "gradient_ratio_zp": "stationarity ratio at q_zp",
     "k2_fit_hartree_per_bohr2": "fit k2",
     "k3_fit_hartree_per_bohr3": "fit k3",
     "k4_fit_hartree_per_bohr4": "fit k4",
@@ -70,18 +81,18 @@ METRIC_LABELS = {
     "scan_half_width_over_qzp": "scan half-width / q_zp",
     "cubic_ratio_zp": "cubic ratio at q_zp",
     "quartic_ratio_zp": "quartic ratio at q_zp",
-    "rms_anharm_hartree": "RMS anharmonicity",
-    "rms_anharm_cm": "RMS anharmonicity",
-    "rms_anharm_over_zpe": "RMS anharmonicity / ZPE",
-    "rms_anharm_over_scan_span": "RMS anharmonicity / scan span",
+    "rms_anharm_hartree": "sample RMS PES-harmonic residual",
+    "rms_anharm_cm": "sample RMS PES-harmonic residual",
+    "rms_anharm_over_zpe": "sample RMS residual / ZPE",
+    "rms_anharm_over_scan_span": "sample RMS residual / scan span",
     "softening_plus_zp": "curvature drift at +q_zp",
     "softening_minus_zp": "curvature drift at -q_zp",
     "softening_avg_zp": "average curvature drift",
     "asymmetry_mean": "mean asymmetry",
     "asymmetry_max": "max asymmetry",
-    "dvr_fundamental_cm": "DVR fundamental",
-    "dvr_shift_cm": "DVR shift from harmonic",
-    "dvr_spacing_drop_cm": "DVR spacing drop",
+    "dvr_fundamental_cm": "1D DVR first spacing",
+    "dvr_shift_cm": "1D DVR first-spacing delta vs harmonic",
+    "dvr_spacing_drop_cm": "1D DVR spacing drop",
     "dvr_edge_probability_e0": "DVR edge probability E0",
     "dvr_edge_probability_e1": "DVR edge probability E1",
 }
@@ -94,6 +105,7 @@ METRIC_UNITS = {
     "fit_frequency_shift_percent": "%",
     "fit_k_shift_percent": "%",
     "k_harm_hartree_per_bohr2": "Eh/bohr^2",
+    "gradient_fit_hartree_per_bohr": "Eh/bohr",
     "k2_fit_hartree_per_bohr2": "Eh/bohr^2",
     "k3_fit_hartree_per_bohr3": "Eh/bohr^3",
     "k4_fit_hartree_per_bohr4": "Eh/bohr^4",

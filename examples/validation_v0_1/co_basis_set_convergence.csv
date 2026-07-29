@@ -1,0 +1,4 @@
+basis,harmonic_freq_cm,error_vs_nist_omega_e_cm,harmonic_k_eh_per_bohr2,cubic_ratio_zp,quartic_ratio_zp,rms_anharm_over_zpe,max_asymmetry
+cc-pVDZ,2201.07,31.26,2.463882,0.080850,0.004034,0.528174,0.464664
+cc-pVTZ,2211.37,41.56,2.486992,0.080736,0.003969,0.527844,0.464642
+cc-pVQZ,2213.14,43.33,2.490975,0.080972,0.003980,0.529822,0.465588

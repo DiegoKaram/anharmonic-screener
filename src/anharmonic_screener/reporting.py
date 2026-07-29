@@ -17,6 +17,63 @@ from .models import AnalysisResult, ModeMetrics
 from .report_schema import METRIC_LABELS, METRIC_UNITS, REPORT_SECTIONS
 
 
+REPORT_SCOPE = [
+    "This report evaluates one-dimensional potential-energy cuts along supplied "
+    "harmonic normal modes.",
+    "The metrics quantify departure from the harmonic quadratic reference. They "
+    "are not a coupled-mode anharmonic treatment or an experimental fundamental-"
+    "frequency prediction.",
+]
+
+SETTING_GROUPS = [
+    (
+        "System and backend",
+        [
+            "molecule_name",
+            "molecule_unit",
+            "backend",
+            "scf_method",
+            "basis",
+            "optimize_geometry",
+        ],
+    ),
+    (
+        "Scan",
+        [
+            "modes",
+            "grid_kind",
+            "points",
+            "probability_grid_nsigma",
+            "uniform_grid_scan_zp",
+            "max_displacement_bohr",
+        ],
+    ),
+    (
+        "Metrics",
+        [
+            "poly_degree",
+            "run_dvr",
+            "dvr_grid_points",
+        ],
+    ),
+    (
+        "Outputs",
+        [
+            "run_name",
+            "runs_dir",
+            "run_index_csv",
+            "json_output",
+            "write_run_files",
+            "write_markdown",
+            "write_plots",
+            "config_path",
+            "debug",
+            "verbose",
+        ],
+    ),
+]
+
+
 def json_ready(value: Any) -> Any:
     if is_dataclass(value):
         return json_ready(asdict(value))
@@ -110,13 +167,13 @@ def format_metric(key: str, value: Any) -> str:
     if value is None or is_nan(value):
         formatted = "n/a"
     elif key.endswith("_percent"):
-        formatted = f"{value: .3f}"
+        formatted = f"{value:.3f}"
     elif "probability" in key:
-        formatted = f"{value: .3e}"
+        formatted = f"{value:.3e}"
     elif key.endswith("_fraction"):
-        formatted = f"{value: .6f}"
+        formatted = f"{value:.6f}"
     else:
-        formatted = f"{value: .6g}"
+        formatted = f"{value:.6g}"
 
     if unit:
         return f"{formatted} {unit}"
@@ -161,17 +218,28 @@ def format_metric_group(metrics: dict[str, Any], keys: list[str], label: str) ->
 
 def render_markdown_report(result: AnalysisResult) -> str:
     lines = [
-        f"# Anharmonicity Report: {result.run_name}",
+        f"# Normal-Mode Harmonic Departure Report: {result.run_name}",
         "",
         f"Created: `{result.created_at}`",
+        "",
+        "## Scope",
+        "",
+        *REPORT_SCOPE,
         "",
         "## Settings",
         "",
     ]
-    for key, value in result.settings.items():
-        lines.append(f"- `{key}`: `{value}`")
+    lines.extend(format_settings_sections(result.settings))
 
-    lines.extend(["", "## Harmonic Modes", "", "| mode | frequency / cm^-1 | reduced mass / amu |", "| ---: | ---: | ---: |"])
+    lines.extend(
+        [
+            "",
+            "## Harmonic Mode References",
+            "",
+            "| mode | harmonic reference wavenumber / cm^-1 | reduced mass / amu |",
+            "| ---: | ---: | ---: |",
+        ]
+    )
     for i, freq in enumerate(result.harmonic.freq_wavenumber):
         red_mass = result.harmonic.reduced_mass[i]
         lines.append(f"| {i} | {float(np.real(freq)):.2f} | {float(np.real(red_mass)):.4f} |")
@@ -197,3 +265,32 @@ def render_markdown_report(result: AnalysisResult) -> str:
                 )
             lines.append("")
     return "\n".join(lines)
+
+
+def format_settings_sections(settings: dict[str, Any]) -> list[str]:
+    lines = []
+    emitted = set()
+    for title, keys in SETTING_GROUPS:
+        rows = [(key, settings[key]) for key in keys if key in settings]
+        if not rows:
+            continue
+        emitted.update(key for key, _ in rows)
+        lines.extend(format_settings_table(title, rows))
+
+    remaining = [(key, value) for key, value in settings.items() if key not in emitted]
+    if remaining:
+        lines.extend(format_settings_table("Other", remaining))
+    return lines
+
+
+def format_settings_table(title: str, rows: list[tuple[str, Any]]) -> list[str]:
+    lines = [
+        f"### {title}",
+        "",
+        "| setting | value |",
+        "| --- | --- |",
+    ]
+    for key, value in rows:
+        lines.append(f"| `{key}` | `{value}` |")
+    lines.append("")
+    return lines

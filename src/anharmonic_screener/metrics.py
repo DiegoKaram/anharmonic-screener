@@ -86,6 +86,7 @@ def compute_1d_metrics(
             )
 
     coeff = polynomial_coefficients(q_bohr, e_rel_hartree, poly_degree)
+    gradient_fit = coeff[1]
     k2_fit = 2.0 * coeff[2]
     k3_fit = 6.0 * coeff[3]
     k4_fit = 24.0 * coeff[4]
@@ -109,6 +110,7 @@ def compute_1d_metrics(
     scan_span = max(float(np.ptp(e_rel_hartree)), 1e-14)
 
     q_zp = zero_point_amplitude_bohr(k_harm_hartree_per_bohr2, reduced_mass_amu)
+    gradient_ratio_zp = abs(gradient_fit) * q_zp / zpe_hartree
     if k2_fit != 0.0:
         cubic_ratio_zp = abs(k3_fit * q_zp / (3.0 * k2_fit))
         quartic_ratio_zp = abs(k4_fit * q_zp**2 / (12.0 * k2_fit))
@@ -161,6 +163,8 @@ def compute_1d_metrics(
         "fit_k_shift_fraction": float(fit_k_shift_fraction),
         "fit_k_shift_percent": float(100.0 * fit_k_shift_fraction),
         "k_harm_hartree_per_bohr2": k_harm_hartree_per_bohr2,
+        "gradient_fit_hartree_per_bohr": float(gradient_fit),
+        "gradient_ratio_zp": float(gradient_ratio_zp),
         "k2_fit_hartree_per_bohr2": float(k2_fit),
         "q_zp_bohr": float(q_zp),
         "scan_half_width_over_qzp": float(max(abs(q_bohr.min()), abs(q_bohr.max())) / q_zp),

@@ -3,7 +3,13 @@ import json
 
 import numpy as np
 
-from anharmonic_screener.reporting import append_run_index, build_run_name, write_run_json
+from anharmonic_screener.models import AnalysisResult, HarmonicSummary, ModeMetrics
+from anharmonic_screener.reporting import (
+    append_run_index,
+    build_run_name,
+    render_markdown_report,
+    write_run_json,
+)
 
 
 def test_run_json_and_index_include_parameters_and_results(tmp_path):
@@ -85,3 +91,68 @@ def test_run_name_hash_ignores_local_output_metadata():
     second = build_run_name(moved_settings, timestamp="20260720-120000")
 
     assert first == second
+
+
+def test_markdown_report_groups_health_checks_and_names_rms_residuals():
+    result = AnalysisResult(
+        run_name="report-test",
+        created_at="2026-07-28T10:00:00",
+        settings={},
+        harmonic=HarmonicSummary(
+            freq_wavenumber=np.array([1000.0]),
+            reduced_mass=np.array([1.0]),
+            force_const_au=np.array([1.0]),
+        ),
+        scans=[],
+        mode_metrics=[
+            ModeMetrics(
+                mode_index=0,
+                metrics={
+                    "fit_frequency_shift_percent": 0.0,
+                    "fit_k_shift_percent": 0.0,
+                    "harmonic_wavenumber_cm": 1000.0,
+                    "fit_wavenumber_cm": 1000.0,
+                    "k_harm_hartree_per_bohr2": 1.0,
+                    "k2_fit_hartree_per_bohr2": 1.0,
+                    "cubic_ratio_zp": 0.0,
+                    "quartic_ratio_zp": 0.0,
+                    "rms_anharm_cm": 0.0,
+                    "rms_anharm_hartree": 0.0,
+                    "rms_anharm_over_zpe": 0.0,
+                    "rms_anharm_over_scan_span": 0.0,
+                    "softening_plus_zp": 0.0,
+                    "softening_minus_zp": 0.0,
+                    "softening_avg_zp": 0.0,
+                    "asymmetry_max": 0.0,
+                    "asymmetry_mean": 0.0,
+                    "gradient_ratio_zp": 0.0,
+                    "harmonic_metadata_relative_difference": 0.0,
+                    "scan_half_width_over_qzp": 4.0,
+                    "computed_harmonic_wavenumber_cm": 1000.0,
+                    "gradient_fit_hartree_per_bohr": 0.0,
+                    "q_zp_bohr": 0.1,
+                    "dvr_shift_cm": 0.0,
+                    "dvr_edge_probability_e0": 0.0,
+                    "dvr_edge_probability_e1": 0.0,
+                    "dvr_fundamental_cm": 1000.0,
+                    "dvr_spacing_drop_cm": 0.0,
+                },
+            )
+        ],
+    )
+
+    report = render_markdown_report(result)
+
+    assert report.startswith("# Normal-Mode Harmonic Departure Report: report-test")
+    assert "not a coupled-mode anharmonic treatment" in report
+    assert "experimental fundamental-frequency prediction" in report
+    assert "## Harmonic Mode References" in report
+    assert "harmonic reference wavenumber" in report
+    assert "#### Harmonic reference vs fitted curvature" in report
+    assert "#### Polynomial shape diagnostics" in report
+    assert "#### Fit and scan health checks" in report
+    assert "#### 1D DVR sanity checks" in report
+    assert "1D DVR first-spacing delta vs harmonic" in report
+    assert "sample RMS PES-harmonic residual" in report
+    assert "RMS anharmonicity" not in report
+    assert "Anharmonicity Report" not in report

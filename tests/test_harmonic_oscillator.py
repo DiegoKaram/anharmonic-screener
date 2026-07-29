@@ -26,6 +26,8 @@ def harmonic_scan_metrics(reduced_mass_amu, k_harm):
 
 def assert_harmonic_metrics_are_zero(metrics, k_harm):
     assert metrics["k2_fit_hartree_per_bohr2"] == pytest.approx(k_harm)
+    assert abs(metrics["gradient_fit_hartree_per_bohr"]) < ZERO_TOL
+    assert metrics["gradient_ratio_zp"] < ZERO_TOL
     assert abs(metrics["fit_k_shift_percent"]) < ZERO_TOL
     assert metrics["cubic_ratio_zp"] < ZERO_TOL
     assert metrics["quartic_ratio_zp"] < ZERO_TOL
