@@ -1,0 +1,54 @@
+metric_section,metric_role,metric_key,metric_label,metric_unit,Cl2__20260730-094822_cl2-b3lyp-ccpvqz_2d6e88959b__mode0,N2__20260730-095215_n2-b3lyp-ccpvqz_a04c5eb50f__mode0,F2__20260730-095644_f2-b3lyp-ccpvqz_9cc762bb01__mode0,LiH__20260730-095900_lih-b3lyp-ccpvqz_f1cbbc5171__mode0
+Harmonic reference vs fitted curvature,main,fit_frequency_shift_percent,fitted-curvature wavenumber delta,%,119.32860163742183,-0.026222457817283412,-0.40015046472384697,-0.12966138089871895
+Harmonic reference vs fitted curvature,main,fit_k_shift_percent,fitted curvature delta,%,381.0503538461262,-0.052438271361950374,-0.798699955672383,-0.25915487248120145
+Harmonic reference vs fitted curvature,additional,harmonic_wavenumber_cm,harmonic reference wavenumber,cm^-1,246.27811519555775,2447.888091868032,1051.454483458532,1408.1994948843562
+Harmonic reference vs fitted curvature,additional,fit_wavenumber_cm,wavenumber implied by fitted curvature,cm^-1,540.1583461974157,2447.2461954457276,1047.247083456613,1406.3736039734804
+Harmonic reference vs fitted curvature,additional,k_harm_hartree_per_bohr2,harmonic reference curvature,Eh/bohr^2,0.08026467880570641,3.1753964104983297,0.794857909503859,0.08474744618193421
+Harmonic reference vs fitted curvature,additional,k2_fit_hartree_per_bohr2,fit k2,Eh/bohr^2,0.38611352140830735,3.173731287511775,0.7885093797329933,0.08452781904585034
+Polynomial shape diagnostics,main,cubic_ratio_zp,cubic ratio at q_zp,,0.10322952495419947,0.07661281419027167,0.08541210329552917,0.15853056989838
+Polynomial shape diagnostics,main,quartic_ratio_zp,quartic ratio at q_zp,,0.00641590862382374,0.0035267030751268487,0.004361162804960448,0.015004407172506154
+Polynomial shape diagnostics,main,total_fit_anharm_ratio_max_zp,max total fitted anharm ratio at q_zp,,0.10964543357802324,0.08013951726539853,0.0897732661004896,0.17353497707088616
+Polynomial shape diagnostics,main,rms_anharm_cm,sample RMS PES-harmonic residual,cm^-1,981.167505487843,611.2063957109546,289.66079864755335,755.1363429038825
+Polynomial shape diagnostics,main,softening_plus_zp,curvature drift at +q_zp,,0.34818402660554093,-0.20867822412005388,0.2824032867163504,-0.3855652666601031
+Polynomial shape diagnostics,main,softening_minus_zp,curvature drift at -q_zp,,-0.271193123119656,0.2509986610215762,-0.2300693330568249,0.5656181527301771
+Polynomial shape diagnostics,main,softening_avg_zp,average curvature drift,,0.03849545174294247,0.021160218450761156,0.026166976829762677,0.09002644303503692
+Polynomial shape diagnostics,main,asymmetry_max,max asymmetry,,0.5428309507977822,0.4486458999465546,0.4821785548706542,0.6714917431395399
+Polynomial shape diagnostics,additional,k3_fit_hartree_per_bohr3,fit k3,Eh/bohr^3,1.4301996954837473,-17.406168366215706,3.6804778500306177,-0.20661998169510154
+Polynomial shape diagnostics,additional,k4_fit_hartree_per_bohr4,fit k4,Eh/bohr^4,4.252725986662636,76.47879016460368,13.693162301521669,0.4020467073862392
+Polynomial shape diagnostics,additional,total_fit_anharm_ratio_plus_zp,total fitted anharm ratio at +q_zp,,0.10964543357802324,0.07308611111514482,0.0897732661004896,0.14352616272587385
+Polynomial shape diagnostics,additional,total_fit_anharm_ratio_minus_zp,total fitted anharm ratio at -q_zp,,0.09681361633037575,0.08013951726539853,0.08105094049056871,0.17353497707088616
+Polynomial shape diagnostics,additional,rms_anharm_hartree,sample RMS PES-harmonic residual,Eh,0.004470528094123341,0.0027848612474942443,0.00131979170822238,0.003440654339818219
+Polynomial shape diagnostics,additional,rms_anharm_over_zpe,sample RMS residual / ZPE,,7.967963411679876,0.4993744589398536,0.5509716363465907,1.0724848938621379
+Polynomial shape diagnostics,additional,rms_anharm_over_scan_span,sample RMS residual / scan span,,0.1368040217890579,0.04585678164439032,0.049251050754036185,0.07199335226169323
+Polynomial shape diagnostics,additional,asymmetry_mean,mean asymmetry,,0.15746390216239317,0.11910982524886717,0.12724354922064735,0.20912848230182216
+Polynomial degree stability,main,quartic_ratio_zp_sweep_range,quartic ratio sweep range,,0.00042415331176388297,7.992676279766587e-05,0.0001415595386370849,0.0011828839415950945
+Polynomial degree stability,main,total_fit_anharm_ratio_max_zp_sweep_range,max total fitted anharm ratio sweep range,,0.006221278177883358,0.0022560719457329764,0.003317364461741315,0.01989735365901235
+Polynomial degree stability,main,cubic_ratio_zp_sweep_range,cubic ratio sweep range,,0.006176088929246384,0.0023092721045518544,0.0033709212339796957,0.019863456817127978
+Polynomial degree stability,main,rms_anharm_over_zpe_sweep_range,RMS residual / ZPE sweep range,,0.0,0.0,0.0,0.0
+Polynomial degree stability,main,fit_k_shift_percent_sweep_range,fitted curvature delta sweep range,%,0.48899297816728904,0.021748374094656457,0.03815101320669745,0.3123783938723248
+Polynomial degree stability,main,gradient_ratio_zp_sweep_max,stationarity ratio sweep max,,0.022403072020051706,0.0020082027621511904,0.0037738435286345305,0.01573429634161396
+Polynomial degree stability,additional,quartic_ratio_zp_sweep_min,quartic ratio sweep min,,0.005991755312059857,0.003446776312329183,0.004219603266323363,0.01382152323091106
+Polynomial degree stability,additional,quartic_ratio_zp_sweep_max,quartic ratio sweep max,,0.00641590862382374,0.0035267030751268487,0.004361162804960448,0.015004407172506154
+Polynomial degree stability,additional,total_fit_anharm_ratio_max_zp_sweep_min,max total fitted anharm ratio sweep min,,0.10342415540013988,0.07788344531966555,0.08645590163874828,0.1536376234118738
+Polynomial degree stability,additional,total_fit_anharm_ratio_max_zp_sweep_max,max total fitted anharm ratio sweep max,,0.10964543357802324,0.08013951726539853,0.0897732661004896,0.17353497707088616
+Polynomial degree stability,additional,cubic_ratio_zp_sweep_min,cubic ratio sweep min,,0.09705343602495309,0.07430354208571982,0.08204118206154948,0.138667113081252
+Polynomial degree stability,additional,cubic_ratio_zp_sweep_max,cubic ratio sweep max,,0.10322952495419947,0.07661281419027167,0.08541210329552917,0.15853056989838
+Polynomial degree stability,additional,rms_anharm_over_zpe_sweep_min,RMS residual / ZPE sweep min,,7.967963411679876,0.4993744589398536,0.5509716363465907,1.0724848938621379
+Polynomial degree stability,additional,rms_anharm_over_zpe_sweep_max,RMS residual / ZPE sweep max,,7.967963411679876,0.4993744589398536,0.5509716363465907,1.0724848938621379
+Polynomial degree stability,additional,fit_k_shift_percent_sweep_min,fitted curvature delta sweep min,%,381.050353846126,-0.05243827136196435,-0.798699955672383,-0.2591548724812178
+Polynomial degree stability,additional,fit_k_shift_percent_sweep_max,fitted curvature delta sweep max,%,381.53934682429326,-0.030689897267307892,-0.7605489424656856,0.05322352139110695
+Polynomial degree stability,additional,gradient_ratio_zp_sweep_min,stationarity ratio sweep min,,0.002631303524139563,4.222499903952127e-05,0.0009322330509190397,0.0004329132996860826
+Fit and scan health checks,main,gradient_ratio_zp,stationarity ratio at q_zp,,0.022403072020051706,0.0020082027621511904,0.0037738435286345305,0.01573429634161396
+Fit and scan health checks,main,harmonic_metadata_relative_difference,harmonic metadata difference,,1.1601099373755507e-09,1.1601099960095987e-09,1.160110277617987e-09,1.1601100901878472e-09
+Fit and scan health checks,main,scan_half_width_over_qzp,scan half-width / q_zp,,4.0,4.0,4.0,4.0
+Fit and scan health checks,additional,computed_harmonic_wavenumber_cm,computed harmonic reference wavenumber,cm^-1,246.27811548126743,2447.8880947078515,1051.4544846783351,1408.1994965180227
+Fit and scan health checks,additional,gradient_fit_hartree_per_bohr,fit gradient at q=0,Eh/bohr,-0.00015034035086815734,0.00026723611682582035,-0.00016467084570881643,0.0002594391813546532
+Fit and scan health checks,additional,q_zp_bohr,zero-point amplitude,bohr,0.0836071679764086,0.04190729636258043,0.05489633194560955,0.1945636121299223
+1D DVR sanity checks,main,dvr_shift_cm,1D DVR first-spacing delta vs harmonic,cm^-1,290.0701547825125,30.076682336033628,8.512172563926697,10.115784876159069
+1D DVR sanity checks,main,dvr_edge_probability_e0,DVR edge probability E0,,2.101884495179333e-07,9.223801092501189e-05,9.716867804600559e-05,0.00012655678215708145
+1D DVR sanity checks,main,dvr_edge_probability_e1,DVR edge probability E1,,7.79016146499903e-06,0.0010533733767195369,0.001108097875779692,0.0014688454887737583
+1D DVR sanity checks,additional,dvr_fundamental_cm,1D DVR first spacing,cm^-1,536.3482699780702,2477.9647742040656,1059.9666560224587,1418.3152797605153
+1D DVR sanity checks,additional,dvr_spacing_drop_cm,1D DVR spacing drop,cm^-1,3.0760030108900764,-174.91431397471115,-78.57654732869946,-142.24335840792241
+Other metrics,additional,fit_frequency_shift_fraction,fitted-curvature wavenumber delta,,1.1932860163742183,-0.00026222457817283413,-0.00400150464723847,-0.0012966138089871896
+Other metrics,additional,fit_k_shift_fraction,fitted curvature delta,,3.810503538461262,-0.0005243827136195038,-0.00798699955672383,-0.0025915487248120146
+Other metrics,additional,gradient_ratio_zp_sweep_range,stationarity ratio sweep range,,0.019771768495912143,0.001965977763111669,0.002841610477715491,0.015301383041927878
