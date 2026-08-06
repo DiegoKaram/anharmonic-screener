@@ -32,6 +32,7 @@ def assert_harmonic_metrics_are_zero(metrics, k_harm):
     assert metrics["cubic_ratio_zp"] < ZERO_TOL
     assert metrics["quartic_ratio_zp"] < ZERO_TOL
     assert metrics["rms_anharm_hartree"] < ZERO_TOL
+    assert metrics["poly_fit_rms_residual_hartree"] < ZERO_TOL
     assert abs(metrics["softening_avg_zp"]) < ZERO_TOL
     assert metrics["asymmetry_max"] < ZERO_TOL
     assert abs(metrics["dvr_shift_cm"]) < DVR_ZERO_TOL_CM

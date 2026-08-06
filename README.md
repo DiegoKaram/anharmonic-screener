@@ -26,7 +26,7 @@ examples/validation_v0_1/harmonic_morse_co_hf_ccpvqz_metrics.csv
 docs/validation_v0_1.md
 ```
 
-In that B3LYP/cc-pVXZ sequence, the absolute harmonic frequency shifts with
+In that B3LYP/cc-pVXZ sequence, the absolute harmonic wavenumber shifts with
 basis size while the dimensionless one-dimensional anharmonicity diagnostics
 remain nearly unchanged. That is the intended first visible result: the metric
 layer gives stable screening signals for the CO stretch, while the documentation
@@ -44,7 +44,7 @@ depend on a specific electronic-structure backend.
 The core of this project is in the metrics used to quantify how much the potential along each normal mode deviates from a perfectly harmonic potential.
 This is encapsulated in the `metrics` module and can be used as a standalone function, given that the required data is provided.
 
-For simplicity and to illustrate how a simple pipeline could work, the `scripts/` folder contains 4 different scripts ready to run
+For simplicity and to illustrate how a simple pipeline could work, the `scripts/` folder contains several scripts ready to run
 for the main ways this code is currently used:
 
 | Script | Requires dev dependencies? | Purpose |
@@ -52,6 +52,7 @@ for the main ways this code is currently used:
 | `scripts/run_hardcoded_scan_example.py` | No                         | Minimal backend-free example. It hardcodes one normal-mode scan and shows the exact data handoff into the metric layer. |
 | `scripts/run_screen.py` | Yes                        | Development runner that uses PySCF to build harmonic data, scan displaced geometries, compute metrics, and save one run. |
 | `scripts/run_potential_validation.py` | No                         | Analytic validation against exact one-dimensional harmonic and Morse potentials. |
+| `scripts/run_convergence_study.py` | Plotting extra optional     | Analytic CO-like Morse convergence check for scan points, scan extent, polynomial degree, and DVR grid size. |
 | `scripts/run_molecular_validation.py` | Yes                        | Sequential validation driver that calls `run_screen.py` for several molecular TOML configs and combines the summaries. |
 
 Run commands from this directory:
@@ -91,8 +92,8 @@ one-dimensional displaced-geometry scans into the backend-independent
 
 The committed configs in `configs/` are small development cases. For example,
 `configs/co_b3lyp_ccpvdz.toml` controls the molecule, electronic method, basis,
-geometry optimization flag, mode selection, scan grid, polynomial degree, DVR
-settings, and report options. You can pass any one config path to
+geometry optimization flag, mode selection, scan grid, primary polynomial
+degree, polynomial-degree sweep, DVR settings, and report options. You can pass any one config path to
 `run_screen.py`.
 
 Each saved run writes artifacts under the configured output root, usually:
@@ -112,11 +113,15 @@ canonical result; Markdown and CSV files are derived artifacts.
 For validation runs:
 
 ```bash
+uv run pytest
 uv run python scripts/run_potential_validation.py
+uv run --extra plotting python scripts/run_convergence_study.py
 uv run python scripts/run_molecular_validation.py
 ```
 
 The analytic validation writes to `runs_data/potential_validation/`. The
+convergence study writes a CSV and, when matplotlib is available, a PNG under
+`runs_data/convergence_study/`. The
 molecular validation calls `run_screen.py` once per config and writes a combined
 table to `runs_data/molecular_validation/molecular_validation_summary.csv`.
 You can also pass explicit configs to the molecular validation script:
@@ -144,6 +149,7 @@ scripts/
   run_screen.py                    PySCF development runner
   run_hardcoded_scan_example.py    Backend-free hardcoded input example
   run_potential_validation.py      Analytic potential checks
+  run_convergence_study.py         Analytic numerical-convergence snapshot
   run_molecular_validation.py      Sequential molecular validation runner
 ```
 
@@ -158,7 +164,7 @@ ModeScanData(
     relative_energies_hartree=relative_energies,
     k_harm_hartree_per_bohr2=k_harm,
     reduced_mass_amu=reduced_mass,
-    harmonic_wavenumber_cm=harmonic_frequency,
+    harmonic_wavenumber_cm=harmonic_wavenumber,
 )
 ```
 
@@ -169,7 +175,7 @@ The required convention is documented in `docs/unit_contract.md`:
 - `relative_energies_hartree`: scan energies relative to the reference point;
 - `k_harm_hartree_per_bohr2`: harmonic force constant along `q`;
 - `reduced_mass_amu`: reduced mass associated with `q`;
-- `harmonic_wavenumber_cm`: harmonic frequency for that mode.
+- `harmonic_wavenumber_cm`: harmonic reference wavenumber for that mode.
 
 The single-mode entry point is:
 
@@ -209,11 +215,16 @@ Metric code returns numbers only. Reporting and persistence are separate on
 purpose, so a successful metric run can be saved before best-effort report
 rendering happens.
 
+One convention is worth calling out: the sign of the fitted cubic coefficient
+depends on the arbitrary orientation of the normal-mode eigenvector. Use
+`cubic_ratio_zp` or other magnitude-derived metrics for rankings unless you
+have defined a canonical mode direction.
+
 ## Building Your Own Pipeline
 
 A pipeline that uses another backend should do three things:
 
-1. Produce harmonic metadata for each mode: frequency, reduced mass, and force
+1. Produce harmonic metadata for each mode: wavenumber, reduced mass, and force
    constant.
 2. Scan electronic energy along each chosen normal coordinate.
 3. Convert those outputs into `ModeScanData` and call the metric layer.

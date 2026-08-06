@@ -34,23 +34,23 @@ https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Units=SI
 
 ## Results
 
-| basis | harmonic freq / cm^-1 | error vs NIST omega_e / cm^-1 | harmonic k / Eh bohr^-2 | cubic ratio at q_zp | quartic ratio at q_zp | RMS anharm / ZPE | max asymmetry |
+| basis | harmonic wavenumber / cm^-1 | error vs NIST omega_e / cm^-1 | harmonic k / Eh bohr^-2 | cubic ratio at q_zp | quartic ratio at q_zp | RMS anharm / ZPE | max asymmetry |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | cc-pVDZ | 2201.07 | +31.26 | 2.463882 | 0.080850 | 0.004034 | 0.528174 | 0.464664 |
 | cc-pVTZ | 2211.37 | +41.56 | 2.486992 | 0.080736 | 0.003969 | 0.527844 | 0.464642 |
 | cc-pVQZ | 2213.14 | +43.33 | 2.490975 | 0.080972 | 0.003980 | 0.529822 | 0.465588 |
 
-The harmonic frequency and force constant increase from cc-pVDZ to cc-pVTZ and
+The harmonic wavenumber and force constant increase from cc-pVDZ to cc-pVTZ and
 then change only slightly from cc-pVTZ to cc-pVQZ. This is consistent with
 basis-set convergence toward the B3LYP limit. In this sequence, the converged
-B3LYP harmonic frequency is above the NIST `omega_e` value, so the smaller
+B3LYP harmonic wavenumber is above the NIST `omega_e` value, so the smaller
 cc-pVDZ result is closer to experiment by error cancellation rather than by
 clear superiority of the smaller basis.
 
 The dimensionless anharmonicity diagnostics are much more stable than the
-absolute harmonic frequency across this basis sequence. That supports the
+absolute harmonic wavenumber across this basis sequence. That supports the
 current validation claim: these metrics can be used to screen intrinsic
-one-dimensional anharmonicity even when absolute harmonic frequencies retain
+one-dimensional anharmonicity even when absolute harmonic wavenumbers retain
 method-level bias.
 
 ## Interpretation Caveats

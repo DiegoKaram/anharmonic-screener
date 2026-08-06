@@ -34,12 +34,12 @@ from anharmonic_screener.units import (
 OUTPUT_ROOT = REPO_ROOT / "runs_data" / "potential_validation"
 VALIDATION_COMPARISONS = [
     (
-        "fundamental frequency",
+        "first spacing",
         "reference_fundamental_cm",
         "dvr_fundamental_cm",
     ),
     (
-        "fundamental shift",
+        "first-spacing delta",
         "reference_shift_cm",
         "dvr_shift_cm",
     ),

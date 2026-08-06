@@ -66,6 +66,7 @@ def analyze_scans(
 ) -> list[ModeMetrics]:
     options = MetricOptions(
         poly_degree=config.poly_degree,
+        poly_degree_sweep=config.poly_degree_sweep,
         run_dvr=config.run_dvr,
         dvr_grid_points=config.dvr_grid_points,
     )

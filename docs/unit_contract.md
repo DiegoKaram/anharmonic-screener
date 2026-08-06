@@ -13,7 +13,7 @@ This project uses a one-dimensional normal-coordinate scan convention.
 | `k4` | `d4V/dq4` | Eh / bohr^4 |
 | DVR mass | Reduced mass converted to electron masses | me |
 | DVR levels | Eigenvalues of the one-dimensional Hamiltonian | Eh |
-| Reported frequencies | Spectroscopic wavenumbers | cm^-1 |
+| Reported wavenumbers | Spectroscopic wavenumbers | cm^-1 |
 
 The harmonic zero-point width is:
 
@@ -33,7 +33,17 @@ quartic_ratio_zp = |k4 * q_zp^2 / (12 * k2)|
 These ratios are preferred over raw `k3` and `k4` for cross-coordinate or
 cross-molecule comparison.
 
+Polynomial fits are performed in the normalized coordinate `x = q / q_zp` for
+conditioning, then coefficients are converted back to derivatives with respect
+to `q` before `k2`, `k3`, `k4`, and the dimensionless ratios are reported.
+
 PySCF is currently used only by `scripts/run_screen.py` to generate development
 scan data. The package-level numerical functions should be independent of how
 the geometry, normal modes, energies, force constants, and reduced masses were
 obtained.
+
+Normal-mode eigenvectors can be multiplied by `-1` without changing the
+physical mode. Under that sign reversal, odd fitted derivatives such as `k3`
+change sign. Magnitude-derived metrics such as `cubic_ratio_zp`, quartic
+metrics, RMS residuals, and DVR spacings are the intended quantities for
+cross-run screening unless a canonical mode orientation has been defined.

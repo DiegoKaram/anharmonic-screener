@@ -23,6 +23,9 @@ REPORT_SCOPE = [
     "The metrics quantify departure from the harmonic quadratic reference. They "
     "are not a coupled-mode anharmonic treatment or an experimental fundamental-"
     "frequency prediction.",
+    "Signed cubic coefficients depend on the arbitrary normal-mode orientation; "
+    "use magnitude-derived metrics such as cubic_ratio_zp for rankings unless a "
+    "canonical mode direction has been defined.",
 ]
 
 SETTING_GROUPS = [
@@ -35,6 +38,7 @@ SETTING_GROUPS = [
             "scf_method",
             "basis",
             "optimize_geometry",
+            "dft_grid_level",
         ],
     ),
     (
@@ -52,6 +56,7 @@ SETTING_GROUPS = [
         "Metrics",
         [
             "poly_degree",
+            "poly_degree_sweep",
             "run_dvr",
             "dvr_grid_points",
         ],
@@ -166,7 +171,7 @@ def format_metric(key: str, value: Any) -> str:
     unit = METRIC_UNITS.get(key, "")
     if value is None or is_nan(value):
         formatted = "n/a"
-    elif key.endswith("_percent"):
+    elif unit == "%":
         formatted = f"{value:.3f}"
     elif "probability" in key:
         formatted = f"{value:.3e}"

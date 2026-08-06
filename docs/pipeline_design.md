@@ -107,6 +107,7 @@ max_displacement_bohr = nan
 
 [metrics]
 poly_degree = 4
+poly_degree_sweep = [4, 5, 6, 8]
 run_dvr = true
 dvr_grid_points = 401
 

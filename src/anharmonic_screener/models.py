@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 
@@ -10,6 +11,7 @@ import numpy as np
 @dataclass
 class MetricOptions:
     poly_degree: int = 4
+    poly_degree_sweep: list[int] = field(default_factory=lambda: [4, 5, 6, 8])
     run_dvr: bool = True
     dvr_grid_points: int = 401
 
@@ -28,7 +30,7 @@ class ModeScanData:
 @dataclass
 class ModeMetrics:
     mode_index: int
-    metrics: dict[str, float]
+    metrics: dict[str, Any]
     dvr_levels_hartree: np.ndarray = field(default_factory=lambda: np.array([]))
 
 

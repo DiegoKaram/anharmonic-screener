@@ -17,6 +17,7 @@ dependencies = [
 dev = [
   "pyscf[geomopt]>=2.14.0",
   "pytest",
+  "jupyter>=1.1.1",
 ]
 pyscf = [
   "pyscf",
@@ -43,4 +44,6 @@ markers = [
 dev = [
     "jupyter>=1.1.1",
     "matplotlib>=3.11.1",
+    "pandas>=3.0.5",
+    "pytest",
 ]

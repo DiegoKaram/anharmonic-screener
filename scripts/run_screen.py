@@ -70,6 +70,8 @@ def pyscf_make_mean_field(mol, config):
     else:
         mf = dft.RKS(mol)
         mf.xc = method
+        if config.dft_grid_level is not None:
+            mf.grids.level = config.dft_grid_level
     return mf
 
 
@@ -175,6 +177,7 @@ def print_run_settings(config):
     print(f"  run name: {config.run_name}")
     print(f"  basis: {config.basis}")
     print(f"  electronic method: {config.scf_method}")
+    print(f"  DFT grid level: {config.dft_grid_level}")
     print(f"  optimize geometry: {config.optimize_geometry}")
     print(f"  debug: {config.debug}")
     print(f"  modes: {config.modes}")
@@ -185,6 +188,7 @@ def print_run_settings(config):
         print(f"  uniform grid scan_zp: {config.uniform_grid_scan_zp}")
         print(f"  max displacement bohr: {config.max_displacement_bohr}")
     print(f"  polynomial degree: {config.poly_degree}")
+    print(f"  polynomial degree sweep: {config.poly_degree_sweep}")
     print(f"  DVR: {config.run_dvr}, grid points={config.dvr_grid_points}")
     print(f"  write run files: {config.write_run_files}, dir={config.runs_dir}")
 
@@ -198,7 +202,7 @@ def print_input_files(config):
 
 def print_harmonic_summary(harmonic_result):
     print("\nHarmonic vibrational modes")
-    print("mode  freq/cm^-1    red.mass/amu")
+    print("mode  wavenumber/cm^-1    red.mass/amu")
     for i, freq in enumerate(harmonic_result["freq_wavenumber"]):
         red_mass = harmonic_result["reduced_mass"][i]
         print(f"{i:>4d}  {np.real(freq):>10.2f}    {np.real(red_mass):>10.4f}")

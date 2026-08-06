@@ -19,6 +19,7 @@ or from the upstream electronic-structure/scan workflow.
 | `reduced_mass_amu` | harmonic metadata input | Reduced mass associated with the normal coordinate. |
 | `harmonic_wavenumber_cm` | harmonic metadata input | Harmonic reference wavenumber supplied by the upstream harmonic analysis. |
 | `poly_degree` | config input | Polynomial degree used to fit the sampled potential. |
+| `poly_degree_sweep` | config input | Polynomial degrees used to check fit-degree stability. |
 | `run_dvr` | config input | Whether to run the one-dimensional finite-difference DVR sanity check. |
 | `dvr_grid_points` | config input | Number of grid points for the DVR sanity check. |
 | settings tables | config inputs | Molecule, backend, basis, scan grid, output, and debug settings. |
@@ -29,13 +30,24 @@ metric calculation.
 
 ## Shared Definitions
 
-The sampled potential is fitted with a polynomial in the normal coordinate:
+The sampled potential is fitted with a polynomial in the normalized coordinate:
 
 ```text
+x = q / q_zp
+E_fit(x) = a0 + a1 x + a2 x^2 + a3 x^3 + a4 x^4 + ...
+```
+
+The fitted coefficients are converted back to derivatives with respect to
+`q` before metrics are calculated:
+
+```text
+c_n = a_n / q_zp^n
 E_fit(q) = c0 + c1 q + c2 q^2 + c3 q^3 + c4 q^4 + ...
 ```
 
-For the default fourth-degree fit, the fitted derivatives at `q = 0` are:
+Normalizing the fit coordinate improves polynomial conditioning without
+changing the physical units of the reported derivatives. For the default
+fourth-degree primary fit, the fitted derivatives at `q = 0` are:
 
 ```text
 k2_fit = 2 c2
@@ -304,6 +316,37 @@ rms_anharm_hartree / (max(E_rel) - min(E_rel))
 
 The denominator is floored internally to avoid division by zero.
 
+### `poly_fit_rms_residual_hartree`
+
+Derived fit-health metric. First evaluate the fitted polynomial at every scan
+point, then compute:
+
+```text
+sqrt(mean((E_rel(q_i) - E_fit(q_i))^2))
+```
+
+This is different from `rms_anharm_hartree`. A large harmonic residual can be a
+real anharmonic signal; a large polynomial fit residual means the chosen
+polynomial degree and scan window are not representing the sampled PES well.
+
+### `poly_fit_rms_residual_cm`
+
+Derived. The same polynomial fit residual converted from Hartree to `cm^-1`:
+
+```text
+poly_fit_rms_residual_hartree * HARTREE_TO_CM
+```
+
+### `poly_fit_rms_residual_over_scan_span`
+
+Derived dimensionless fit-health metric:
+
+```text
+poly_fit_rms_residual_hartree / (max(E_rel) - min(E_rel))
+```
+
+The denominator is floored internally to avoid division by zero.
+
 ### `softening_plus_zp`
 
 Derived local-curvature diagnostic:
@@ -351,6 +394,129 @@ abs(E(+q) - E(-q)) / max(abs(E(+q)), abs(E(-q)), eps)
 
 Derived from the same paired-displacement values as `asymmetry_mean`.
 `asymmetry_max` is the largest paired asymmetry observed on the sampled grid.
+
+## Polynomial Degree Stability
+
+The primary metrics are calculated from `poly_degree`. The degree-sweep metrics
+repeat the polynomial fit for each degree in `poly_degree_sweep`, using the same
+normalized coordinate `x = q / q_zp`, and summarize how stable selected
+diagnostics are across that set.
+
+The full per-degree table is stored in raw `analysis.json` as:
+
+```text
+poly_degree_sweep_results[degree][metric_key]
+```
+
+The Markdown report and summary CSV expose compact scalar summaries.
+
+### `cubic_ratio_zp_sweep_min`
+
+Derived from the per-degree sweep. Minimum `cubic_ratio_zp` over all requested
+fit degrees.
+
+### `cubic_ratio_zp_sweep_max`
+
+Derived from the per-degree sweep. Maximum `cubic_ratio_zp` over all requested
+fit degrees.
+
+### `cubic_ratio_zp_sweep_range`
+
+Derived fit-degree stability metric:
+
+```text
+cubic_ratio_zp_sweep_max - cubic_ratio_zp_sweep_min
+```
+
+Large values mean the apparent cubic contribution is sensitive to polynomial
+degree.
+
+### `quartic_ratio_zp_sweep_min`
+
+Derived from the per-degree sweep. Minimum `quartic_ratio_zp` over all
+requested fit degrees.
+
+### `quartic_ratio_zp_sweep_max`
+
+Derived from the per-degree sweep. Maximum `quartic_ratio_zp` over all
+requested fit degrees.
+
+### `quartic_ratio_zp_sweep_range`
+
+Derived fit-degree stability metric:
+
+```text
+quartic_ratio_zp_sweep_max - quartic_ratio_zp_sweep_min
+```
+
+Large values mean the apparent quartic contribution is sensitive to polynomial
+degree. This is especially important when higher-order PES terms leak into a
+low-order quartic fit.
+
+### `rms_anharm_over_zpe_sweep_min`
+
+Derived from the per-degree sweep. Minimum `rms_anharm_over_zpe` over all
+requested fit degrees.
+
+### `rms_anharm_over_zpe_sweep_max`
+
+Derived from the per-degree sweep. Maximum `rms_anharm_over_zpe` over all
+requested fit degrees.
+
+### `rms_anharm_over_zpe_sweep_range`
+
+Derived fit-degree stability metric:
+
+```text
+rms_anharm_over_zpe_sweep_max - rms_anharm_over_zpe_sweep_min
+```
+
+For the current implementation this range is expected to be zero because the
+RMS PES-harmonic residual is computed directly from sampled points and the
+harmonic reference, not from the polynomial fit. It is reported to make that
+invariance visible.
+
+### `fit_k_shift_percent_sweep_min`
+
+Derived from the per-degree sweep. Minimum fitted-curvature delta, in percent,
+over all requested fit degrees.
+
+### `fit_k_shift_percent_sweep_max`
+
+Derived from the per-degree sweep. Maximum fitted-curvature delta, in percent,
+over all requested fit degrees.
+
+### `fit_k_shift_percent_sweep_range`
+
+Derived fit-degree stability metric:
+
+```text
+fit_k_shift_percent_sweep_max - fit_k_shift_percent_sweep_min
+```
+
+Large values indicate that the curvature inferred at `q = 0` is degree
+sensitive.
+
+### `gradient_ratio_zp_sweep_min`
+
+Derived from the per-degree sweep. Minimum stationarity ratio over all
+requested fit degrees.
+
+### `gradient_ratio_zp_sweep_max`
+
+Derived from the per-degree sweep. Maximum stationarity ratio over all
+requested fit degrees.
+
+### `gradient_ratio_zp_sweep_range`
+
+Derived fit-degree stability metric:
+
+```text
+gradient_ratio_zp_sweep_max - gradient_ratio_zp_sweep_min
+```
+
+Large values mean the fitted slope at the reference geometry is sensitive to
+polynomial degree.
 
 ## 1D DVR Sanity Checks
 

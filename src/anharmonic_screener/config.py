@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 import math
 import tomllib
@@ -18,6 +18,7 @@ class AnalysisConfig:
     basis: str = "cc-pVDZ"
     scf_method: str = "b3lyp"
     optimize_geometry: bool = False
+    dft_grid_level: int | None = None
     verbose: int = 0
     debug: bool = False
     modes: str | list[int] = "all"
@@ -27,6 +28,7 @@ class AnalysisConfig:
     uniform_grid_scan_zp: float = 6.0
     max_displacement_bohr: float | None = None
     poly_degree: int = 4
+    poly_degree_sweep: list[int] | None = field(default_factory=lambda: [4, 5, 6, 8])
     run_dvr: bool = True
     dvr_grid_points: int = 401
     write_run_files: bool = True
@@ -39,6 +41,8 @@ class AnalysisConfig:
     def validate(self, molecule_names: set[str] | None = None) -> None:
         if self.backend != "pyscf":
             raise ValueError("Only backend='pyscf' is supported by the current runner")
+        if self.dft_grid_level is not None and self.dft_grid_level < 0:
+            raise ValueError("dft_grid_level must be non-negative when provided")
         if molecule_names is not None and self.molecule_name not in molecule_names:
             names = ", ".join(sorted(molecule_names))
             raise ValueError(f"Unknown molecule {self.molecule_name!r}. Available: {names}")
@@ -50,6 +54,11 @@ class AnalysisConfig:
             raise ValueError("points must be odd so q=0 is included")
         if self.poly_degree < 2:
             raise ValueError("poly_degree must be at least 2")
+        if self.poly_degree_sweep is not None:
+            if not self.poly_degree_sweep:
+                raise ValueError("poly_degree_sweep must not be empty when provided")
+            if any(degree < 2 for degree in self.poly_degree_sweep):
+                raise ValueError("poly_degree_sweep values must be at least 2")
         if self.run_dvr and self.dvr_grid_points < 10:
             raise ValueError("dvr_grid_points must be at least 10 when run_dvr=True")
         if self.probability_grid_nsigma <= 0:
@@ -124,6 +133,7 @@ def config_from_dict(data: dict) -> AnalysisConfig:
         scf_method=electronic.get("method", "b3lyp"),
         basis=electronic.get("basis", "cc-pVDZ"),
         optimize_geometry=electronic.get("optimize_geometry", False),
+        dft_grid_level=electronic.get("dft_grid_level"),
         verbose=electronic.get("verbose", 0),
         debug=run.get("debug", False),
         modes=modes.get("selection", "all"),
@@ -133,6 +143,7 @@ def config_from_dict(data: dict) -> AnalysisConfig:
         uniform_grid_scan_zp=scan.get("uniform_grid_scan_zp", 6.0),
         max_displacement_bohr=max_displacement,
         poly_degree=metrics.get("poly_degree", 4),
+        poly_degree_sweep=metrics.get("poly_degree_sweep", [4, 5, 6, 8]),
         run_dvr=metrics.get("run_dvr", True),
         dvr_grid_points=metrics.get("dvr_grid_points", 401),
         write_run_files=report.get("write_run_files", True),

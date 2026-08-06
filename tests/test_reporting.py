@@ -116,10 +116,33 @@ def test_markdown_report_groups_health_checks_and_names_rms_residuals():
                     "k2_fit_hartree_per_bohr2": 1.0,
                     "cubic_ratio_zp": 0.0,
                     "quartic_ratio_zp": 0.0,
+                    "total_fit_anharm_ratio_max_zp": 0.0,
+                    "total_fit_anharm_ratio_plus_zp": 0.0,
+                    "total_fit_anharm_ratio_minus_zp": 0.0,
                     "rms_anharm_cm": 0.0,
                     "rms_anharm_hartree": 0.0,
                     "rms_anharm_over_zpe": 0.0,
                     "rms_anharm_over_scan_span": 0.0,
+                    "poly_fit_rms_residual_cm": 0.0,
+                    "poly_fit_rms_residual_hartree": 0.0,
+                    "poly_fit_rms_residual_over_scan_span": 0.0,
+                    "cubic_ratio_zp_sweep_min": 0.0,
+                    "cubic_ratio_zp_sweep_max": 0.0,
+                    "cubic_ratio_zp_sweep_range": 0.0,
+                    "quartic_ratio_zp_sweep_min": 0.0,
+                    "quartic_ratio_zp_sweep_max": 0.0,
+                    "quartic_ratio_zp_sweep_range": 0.0,
+                    "total_fit_anharm_ratio_max_zp_sweep_min": 0.0,
+                    "total_fit_anharm_ratio_max_zp_sweep_max": 0.0,
+                    "total_fit_anharm_ratio_max_zp_sweep_range": 0.0,
+                    "rms_anharm_over_zpe_sweep_min": 0.0,
+                    "rms_anharm_over_zpe_sweep_max": 0.0,
+                    "rms_anharm_over_zpe_sweep_range": 0.0,
+                    "fit_k_shift_percent_sweep_min": 0.0,
+                    "fit_k_shift_percent_sweep_max": 0.0,
+                    "fit_k_shift_percent_sweep_range": 0.0,
+                    "gradient_ratio_zp_sweep_min": 0.0,
+                    "gradient_ratio_zp_sweep_max": 0.0,
                     "softening_plus_zp": 0.0,
                     "softening_minus_zp": 0.0,
                     "softening_avg_zp": 0.0,
@@ -146,13 +169,19 @@ def test_markdown_report_groups_health_checks_and_names_rms_residuals():
     assert report.startswith("# Normal-Mode Harmonic Departure Report: report-test")
     assert "not a coupled-mode anharmonic treatment" in report
     assert "experimental fundamental-frequency prediction" in report
+    assert "Signed cubic coefficients depend on the arbitrary normal-mode orientation" in report
     assert "## Harmonic Mode References" in report
     assert "harmonic reference wavenumber" in report
     assert "#### Harmonic reference vs fitted curvature" in report
     assert "#### Polynomial shape diagnostics" in report
+    assert "max total fitted anharm ratio at q_zp" in report
+    assert "#### Polynomial degree stability" in report
+    assert "quartic ratio sweep range" in report
+    assert "max total fitted anharm ratio sweep range" in report
     assert "#### Fit and scan health checks" in report
     assert "#### 1D DVR sanity checks" in report
     assert "1D DVR first-spacing delta vs harmonic" in report
     assert "sample RMS PES-harmonic residual" in report
+    assert "polynomial fit RMS residual" in report
     assert "RMS anharmonicity" not in report
     assert "Anharmonicity Report" not in report
