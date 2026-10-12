@@ -3,10 +3,9 @@
 Date: 2026-07-24
 
 This note records a small molecular validation check for the CO stretch using
-the current PySCF development runner. **The goal is not to prove that the method
-predicts experimental frequencies**, but to check whether the screening
+the current PySCF development runner. **The goal is to check whether the screening
 metrics and harmonic reference behave consistently as the orbital basis is
-expanded.
+expanded.**
 
 ## Calculation Setup
 
@@ -17,20 +16,32 @@ expanded.
 - Scan grid: probability grid, 51 points, `nsigma = 4.0`
 - Metrics: fourth-degree polynomial fit plus finite-difference 1D DVR
 
-Source run artifacts used to make this note. These generated files are local
-provenance and are not expected to be committed because `runs_data/` is ignored:
+## Source Artifacts and Reproduction
 
-- `runs_data/20260723-163745_co-b3lyp-ccpvdz_9b954b56b5/analysis.json`
-- `runs_data/20260723-171451_co-b3lyp-ccpvtz_a7d73be527/analysis.json`
-- `runs_data/20260723-181334_co-b3lyp-ccpvqz_8e8b7f088e/analysis.json`
+The generated run artifacts used for this analysis, primarily `analysis.json`
+files, are not committed. The runner and input configurations needed to
+reproduce the calculations are committed:
+
+- `scripts/run_molecular_validation.py`
+- `configs/co_b3lyp_ccpvdz.toml`
+- `configs/co_b3lyp_ccpvtz.toml`
+- `configs/co_b3lyp_ccpvqz.toml`
+
+Run the three calculations with:
+
+```bash
+uv run python scripts/run_molecular_validation.py \
+  configs/co_b3lyp_ccpvdz.toml \
+  configs/co_b3lyp_ccpvtz.toml \
+  configs/co_b3lyp_ccpvqz.toml
+```
 
 The NIST Chemistry WebBook lists the ground-state CO spectroscopic harmonic
 constant as `omega_e = 2169.81358 cm^-1` and `omega_e x_e = 13.28831 cm^-1`.
 Those constants are a reference point for interpretation, not an optimization
 target for this screening code.
 
-Reference: NIST Chemistry WebBook, SRD 69, Carbon monoxide:
-https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Units=SI
+Reference: [NIST Chemistry WebBook, SRD 69, Carbon monoxide](https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Units=SI)
 
 ## Results
 
@@ -41,17 +52,11 @@ https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Units=SI
 | cc-pVQZ | 2213.14 | +43.33 | 2.490975 | 0.080972 | 0.003980 | 0.529822 | 0.465588 |
 
 The harmonic wavenumber and force constant increase from cc-pVDZ to cc-pVTZ and
-then change only slightly from cc-pVTZ to cc-pVQZ. This is consistent with
-basis-set convergence toward the B3LYP limit. In this sequence, the converged
+then change only slightly from cc-pVTZ to cc-pVQZ. This seems to be consistent with a
+basis-set convergence toward the B3LYP limit, like the harmonic wavenumber [listed by NIST for B3LYP/aug-cc-pVQZ](https://cccbdb.nist.gov/vibscale2x.asp?basis=26&method=8). In this sequence, the converged
 B3LYP harmonic wavenumber is above the NIST `omega_e` value, so the smaller
-cc-pVDZ result is closer to experiment by error cancellation rather than by
+cc-pVDZ result is probably closer to experiment by error cancellation rather than by
 clear superiority of the smaller basis.
-
-The dimensionless anharmonicity diagnostics are much more stable than the
-absolute harmonic wavenumber across this basis sequence. That supports the
-current validation claim: these metrics can be used to screen intrinsic
-one-dimensional anharmonicity even when absolute harmonic wavenumbers retain
-method-level bias.
 
 ## Interpretation Caveats
 
