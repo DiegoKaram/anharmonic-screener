@@ -60,20 +60,11 @@ VALIDATION_COMPARISONS = [
     ),
 ]
 
-
-def print_input_files() -> None:
-    print("Input files: none")
-    print(
-        "Input data: analytic potential definitions in "
-        "scripts/run_potential_validation.py"
-    )
-    print()
-
+### validation potentials and expected results
 
 @dataclass(frozen=True)
 class PotentialCase:
     name: str
-    description: str
     reduced_mass_amu: float
     k_harm_hartree_per_bohr2: float
     potential_hartree: Callable[[np.ndarray], np.ndarray]
@@ -134,6 +125,7 @@ def morse_reference(
         "reference_k4_hartree_per_bohr4": 14.0 * de_hartree * a_bohr_inv**4,
     }
 
+###
 
 def validation_cases() -> list[PotentialCase]:
     harmonic_mu = 1.0
@@ -147,7 +139,6 @@ def validation_cases() -> list[PotentialCase]:
     return [
         PotentialCase(
             name="analytic-harmonic",
-            description="Exact zero-control harmonic oscillator.",
             reduced_mass_amu=harmonic_mu,
             k_harm_hartree_per_bohr2=harmonic_k,
             potential_hartree=harmonic_potential(harmonic_k),
@@ -155,7 +146,6 @@ def validation_cases() -> list[PotentialCase]:
         ),
         PotentialCase(
             name="analytic-morse",
-            description="Exact asymmetric anharmonic oscillator control.",
             reduced_mass_amu=morse_mu,
             k_harm_hartree_per_bohr2=morse_k,
             potential_hartree=morse_potential(morse_de, morse_a),
@@ -251,7 +241,6 @@ def run_case(case: PotentialCase) -> dict:
 
     result = build_analysis_result(config, harmonic, [scan], mode_metrics)
     print(f"\n=== {case.name} ===")
-    print(case.description)
     print(terminal_summary(result))
     print_expected_vs_obtained(mode_metrics[0].metrics)
 
@@ -259,7 +248,6 @@ def run_case(case: PotentialCase) -> dict:
     metrics = mode_metrics[0].metrics
     return {
         "case_name": case.name,
-        "description": case.description,
         "run_name": artifacts.get("run_name"),
         "run_dir": artifacts.get("run_dir"),
         "analysis_json": artifacts.get("analysis_json"),
@@ -290,7 +278,14 @@ def write_validation_summary(rows: list[dict]) -> Path:
 
 
 def main() -> None:
-    print_input_files()
+
+    # Explicitly acknowledge the lack of input files
+    print(
+        "Input files: none\n"
+        "Input data: analytic potential definitions in "
+        "scripts/run_potential_validation.py"
+        "\n"
+    )
     rows = [run_case(case) for case in validation_cases()]
     summary_path = write_validation_summary(rows)
     print(f"\nWrote validation summary to {summary_path}")
